@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial – Myllon Sousa · Folem Mídia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ── DESIGN SYSTEM ── */
+:root {
+  --forest:   #0D2015;
+  --dark:     #1a3a2a;
+  --mid:      #2d6a4f;
+  --accent:   #52b788;
+  --sage:     #95d5b2;
+  --cream:    #f5f0e6;
+  --warm:     #fefcf8;
+  --text:     #0f1a0f;
+  --text-mid: #3d4f3a;
+  --text-lt:  #6b7f66;
+  --gold:     #c9a84c;
+  --border:   rgba(45,106,79,0.12);
+  --r:        12px;
+  --ease:     cubic-bezier(.25,.1,.25,1);
+  --eout:     cubic-bezier(0,0,.2,1);
+  --spring:   cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── PROGRESS BAR ── */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:9999;transition:width .1s linear;pointer-events:none}
+
+/* ── NAV DOTS ── */
+#nav-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:100}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(45,106,79,.2);cursor:pointer;transition:all .3s var(--ease);position:relative}
+.dot::before{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:'Syne',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-mid);white-space:nowrap;opacity:0;transition:opacity .2s;background:white;padding:3px 8px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.1);pointer-events:none}
+.dot:hover::before{opacity:1}
+.dot.on{background:var(--accent);transform:scale(1.4)}
+
+/* ── BACK TOP ── */
+#back-top{position:fixed;bottom:28px;left:28px;width:46px;height:46px;background:var(--dark);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(16px);transition:all .3s var(--ease);z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+#back-top.on{opacity:1;transform:translateY(0)}
+#back-top:hover{background:var(--accent);transform:translateY(-3px)}
+
+/* ── WHATSAPP ── */
+#wapp{position:fixed;bottom:28px;right:28px;background:#25D366;color:white;border-radius:50px;padding:13px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;z-index:100;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;box-shadow:0 4px 24px rgba(37,211,102,.35);transition:all .3s var(--spring)}
+#wapp .lbl{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--ease)}
+#wapp:hover .lbl{max-width:180px}
+#wapp:hover{box-shadow:0 8px 32px rgba(37,211,102,.5);transform:translateY(-2px)}
+#wapp svg{width:22px;height:22px;flex-shrink:0}
+
+/* ── ANIMATIONS ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--eout),transform .7s var(--eout)}
+.rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ── TAG LABEL ── */
+.ltag{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.ltag::before{content:'';width:24px;height:2px;background:var(--accent)}
+.ltag.lt{color:var(--sage)}.ltag.lt::before{background:var(--sage)}
+
+/* ── HERO ── */
+#capa{min-height:100vh;background:var(--forest);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.c-bg{position:absolute;inset:0;overflow:hidden}
+.c-bg::before{content:'';position:absolute;top:-20%;right:-10%;width:70vw;height:70vw;max-width:800px;max-height:800px;background:radial-gradient(ellipse,rgba(82,183,136,.15) 0%,transparent 65%);animation:breathe 8s ease-in-out infinite}
+.c-bg::after{content:'';position:absolute;bottom:-10%;left:-5%;width:50vw;height:50vw;max-width:600px;background:radial-gradient(ellipse,rgba(201,168,76,.12) 0%,transparent 65%);animation:breathe 10s ease-in-out infinite reverse}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08) translate(2%,-2%)}}
+.c-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(82,183,136,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(82,183,136,.04) 1px,transparent 1px);background-size:60px 60px}
+.c-vline{position:absolute;top:0;right:140px;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(82,183,136,.2),transparent)}
+.c-inner{position:relative;z-index:2;width:100%;padding:120px 80px 80px;max-width:1400px;margin:0 auto}
+.c-chip{display:inline-flex;align-items:center;gap:12px;margin-bottom:48px}
+.c-chip-pill{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(82,183,136,.3);padding:6px 14px;border-radius:2px}
+.c-chip-line{width:32px;height:1px;background:rgba(82,183,136,.3)}
+.c-chip-yr{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.3)}
+.c-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,108px);font-weight:900;color:var(--warm);line-height:.95;margin-bottom:6px;letter-spacing:-2px}
+.c-h1 em{font-style:italic;color:var(--accent)}
+.c-h1b{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,6vw,78px);font-weight:700;font-style:italic;color:rgba(255,255,255,.18);line-height:1;margin-bottom:40px;letter-spacing:-1px}
+.c-desc{font-size:clamp(14px,1.4vw,16px);font-weight:300;color:rgba(255,255,255,.45);font-style:italic;max-width:420px;margin-bottom:64px;line-height:1.7}
+.c-stats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.08);padding-top:40px;flex-wrap:wrap}
+.c-stat{padding:0 44px 0 0;border-right:1px solid rgba(255,255,255,.08);margin-right:44px;flex-shrink:0}
+.c-stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.c-stat-l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:6px;font-family:'Syne',sans-serif}
+.c-stat-v{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:white}
+.scroll-ind{position:absolute;bottom:36px;right:80px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.35}
+.scroll-ind span{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:white;writing-mode:vertical-lr}
+.scroll-line{width:1px;height:48px;background:linear-gradient(180deg,white,transparent);animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── LAYOUT ── */
+.sec{padding:96px 80px;max-width:1200px;margin:0 auto}
+.sec-wide{padding:96px 80px}
+.sec-in{max-width:1200px;margin:0 auto}
+.sec-hd{max-width:640px;margin-bottom:56px}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,58px);font-weight:800;color:var(--dark);line-height:1.05;letter-spacing:-1px;margin-bottom:20px}
+h2 em{font-style:italic;color:var(--mid)}
+.sec-p{font-size:16px;font-weight:300;color:var(--text-mid);line-height:1.75;max-width:600px}
+hr.div{border:none;border-top:1px solid var(--border);max-width:1200px;margin:0 auto}
+
+/* ── DIAGNÓSTICO ── */
+.d-body{font-size:clamp(15px,1.5vw,17px);font-weight:300;color:var(--text-mid);line-height:1.8;max-width:700px;margin-bottom:52px}
+.d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.d-card{background:var(--warm);padding:40px 30px;position:relative;overflow:hidden}
+.d-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),transparent)}
+.d-num{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,5vw,72px);font-weight:900;color:var(--dark);line-height:1;margin-bottom:8px;letter-spacing:-2px}
+.d-unit{font-family:'Syne',sans-serif;font-size:20px;font-weight:600;color:var(--accent)}
+.d-lbl{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.d-desc{font-size:13px;color:var(--text-lt);line-height:1.5}
+.d-op{background:var(--dark);border-radius:var(--r);padding:44px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+.d-op::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(82,183,136,.12) 0%,transparent 70%)}
+.d-op-icon{width:60px;height:60px;background:rgba(82,183,136,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.d-op h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--sage);margin-bottom:10px}
+.d-op p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.7}
+
+/* ── TIMELINE (ESTRATÉGIA) ── */
+.tl{position:relative;margin-top:8px}
+.tl::before{content:'';position:absolute;left:51px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--accent),var(--gold),var(--accent));opacity:.2}
+.fase{display:grid;grid-template-columns:104px 1fr;gap:0;margin-bottom:4px}
+.fase-n{display:flex;flex-direction:column;align-items:center;padding-top:32px}
+.fase-num{width:42px;height:42px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--accent);border:2px solid rgba(82,183,136,.3);flex-shrink:0;position:relative;z-index:2}
+.fase-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:34px 38px;margin:14px 0;transition:all .35s var(--ease);position:relative;overflow:hidden}
+.fase-card::before{content:'';position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s var(--eout)}
+.fase-card:hover{border-color:rgba(82,183,136,.25);box-shadow:0 12px 48px rgba(0,0,0,.06);transform:translateX(4px)}
+.fase-card:hover::before{width:100%}
+.f-period{display:inline-block;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);background:rgba(82,183,136,.1);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.fase-card h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--dark);margin-bottom:10px}
+.fase-card p{font-size:15px;font-weight:300;color:var(--text-mid);line-height:1.75;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:white;border:1px solid var(--border);color:var(--text-mid);font-size:12px;padding:5px 12px;border-radius:20px;transition:all .2s}
+.tag:hover{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* ── ENTREGÁVEIS ── */
+.ent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ent{background:var(--warm);border:1px solid var(--border);border-radius:var(--r);padding:30px 26px;transition:all .35s var(--ease);position:relative;overflow:hidden;cursor:default}
+.ent::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(82,183,136,.05),transparent);opacity:0;transition:opacity .35s}
+.ent:hover{border-color:rgba(82,183,136,.3);box-shadow:0 16px 48px rgba(0,0,0,.07);transform:translateY(-4px)}
+.ent:hover::after{opacity:1}
+.ent-n{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:900;color:rgba(45,106,79,.07);line-height:1;margin-bottom:-6px;letter-spacing:-2px}
+.ent-bar{height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:1px;margin-bottom:18px;transform-origin:left;transform:scaleX(.3);transition:transform .5s var(--eout)}
+.ent:hover .ent-bar{transform:scaleX(1)}
+.ent-ico{font-size:26px;margin-bottom:14px;display:block}
+.ent h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--dark);margin-bottom:7px}
+.ent p{font-size:13px;color:var(--text-lt);line-height:1.6}
+
+/* ── INVESTIMENTO ── */
+#inv{background:var(--forest);position:relative;overflow:hidden}
+#inv::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(82,183,136,.1) 0%,transparent 65%)}
+#inv::after{content:'';position:absolute;bottom:-10%;left:20%;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 65%)}
+#inv .sec-wide{position:relative;z-index:2}
+#inv h2{color:white}
+.inv-layout{display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start;margin-top:44px}
+.inv-items{background:rgba(255,255,255,.04);border:1px solid rgba(82,183,136,.15);border-radius:var(--r);overflow:hidden}
+.inv-row{display:flex;justify-content:space-between;align-items:center;padding:19px 26px;border-bottom:1px solid rgba(255,255,255,.05);transition:background .2s}
+.inv-row:last-child{border-bottom:none}
+.inv-row:hover{background:rgba(255,255,255,.03)}
+.inv-l{font-size:14px;color:rgba(255,255,255,.5);font-weight:300}
+.inv-v{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent);background:rgba(82,183,136,.1);padding:3px 10px;border-radius:4px}
+.inv-v.nota{color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.inv-total{background:linear-gradient(145deg,var(--accent),var(--mid));border-radius:var(--r);padding:44px 32px;text-align:center;position:sticky;top:24px}
+.inv-total-lbl{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:14px}
+.inv-curr{font-family:'Syne',sans-serif;font-size:20px;font-weight:600;color:rgba(255,255,255,.7)}
+.inv-amt{font-family:'Cormorant Garamond',serif;font-size:68px;font-weight:900;color:white;line-height:1;letter-spacing:-3px}
+.inv-per{font-size:12px;color:rgba(255,255,255,.55);margin-top:12px;line-height:1.5}
+.inv-notes{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.inv-note{display:flex;gap:14px;align-items:flex-start}
+.inv-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px}
+.inv-note span{font-size:13px;color:rgba(255,255,255,.35);line-height:1.6}
+
+/* ── RESULTADOS ── */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.res-card{background:var(--warm);border:1px solid var(--border);border-radius:var(--r);padding:34px 30px;display:flex;gap:22px;align-items:flex-start;transition:all .35s var(--ease)}
+.res-card:hover{border-color:rgba(82,183,136,.25);box-shadow:0 12px 40px rgba(0,0,0,.06);transform:translateY(-3px)}
+.res-num{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:900;color:var(--accent);line-height:1;flex-shrink:0;letter-spacing:-2px}
+.res-card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--dark);margin-bottom:5px}
+.res-card p{font-size:13px;color:var(--text-lt);line-height:1.6}
+
+/* ── RODAPÉ ── */
+#rodape{background:var(--text);padding:52px 80px}
+.rod-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.rod-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white}
+.rod-logo span{color:var(--accent)}
+.rod-tag{font-size:13px;color:rgba(255,255,255,.3);margin-top:4px;font-weight:300}
+.rod-right{text-align:right}
+.rod-info{font-size:13px;color:rgba(255,255,255,.3);line-height:1.7}
+.rod-cta{display:inline-block;margin-top:14px;background:var(--accent);color:white;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:4px;text-decoration:none;transition:all .3s var(--ease)}
+.rod-cta:hover{background:var(--gold);transform:translateY(-2px)}
+
+/* ── TABLET (768–1199) ── */
+@media(max-width:1199px){
+  .c-inner{padding:100px 48px 60px}
+  .sec,.sec-wide{padding:80px 48px}
+  .ent-grid{grid-template-columns:repeat(2,1fr)}
+  .inv-layout{grid-template-columns:1fr 280px}
+  #nav-dots{right:14px}
+}
+
+/* ── MOBILE (<768px) ── */
+@media(max-width:767px){
+  #nav-dots{display:none}
+  #wapp{bottom:18px;right:18px}
+  #back-top{bottom:18px;left:18px}
+  .c-inner{padding:96px 22px 56px}
+  .c-h1{font-size:clamp(40px,11vw,56px);letter-spacing:-1.5px}
+  .c-h1b{font-size:clamp(30px,8vw,42px)}
+  .c-stats{flex-direction:column;gap:20px;padding-top:28px}
+  .c-stat{padding:0 0 18px;margin:0;border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .c-stat:last-child{border-bottom:none;padding-bottom:0}
+  .scroll-ind{display:none}
+  .sec,.sec-wide{padding:60px 22px}
+  .d-grid{grid-template-columns:1fr}
+  .d-op{grid-template-columns:1fr;gap:18px;padding:28px 22px}
+  .tl::before{left:27px}
+  .fase{grid-template-columns:58px 1fr}
+  .fase-n{padding-top:26px}
+  .fase-num{width:36px;height:36px;font-size:11px}
+  .fase-card{padding:22px 18px}
+  .ent-grid{grid-template-columns:1fr}
+  .inv-layout{grid-template-columns:1fr}
+  .inv-total{position:static}
+  .res-grid{grid-template-columns:1fr}
+  #rodape{padding:44px 22px}
+  .rod-in{grid-template-columns:1fr;text-align:center}
+  .rod-right{text-align:center}
+  hr.div{margin:0 22px}
+}
+
+/* ── MOBILE XS (<480px) ── */
+@media(max-width:479px){
+  .c-h1{font-size:38px}
+  .c-h1b{font-size:28px}
+  h2{font-size:30px}
+  #wapp .lbl{display:none}
+  .fase-card{padding:18px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAV DOTS -->
+<nav id="nav-dots">
+  <div class="dot on" data-label="Capa" onclick="goTo('capa')"></div>
+  <div class="dot" data-label="Diagnóstico" onclick="goTo('diag')"></div>
+  <div class="dot" data-label="Estratégia" onclick="goTo('est')"></div>
+  <div class="dot" data-label="Entregáveis" onclick="goTo('ent')"></div>
+  <div class="dot" data-label="Investimento" onclick="goTo('inv')"></div>
+  <div class="dot" data-label="Resultados" onclick="goTo('res')"></div>
+</nav>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+<!-- WHATSAPP -->
+<a id="wapp" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+  <span class="lbl">Falar no WhatsApp</span>
+</a>
+
+<!-- ════════ CAPA ════════ -->
+<section id="capa">
+  <div class="c-bg"></div>
+  <div class="c-grid"></div>
+  <div class="c-vline"></div>
+  <div class="c-inner">
+    <div class="c-chip rv">
+      <div class="c-chip-pill">Proposta Comercial · Tráfego Pago</div>
+      <div class="c-chip-line"></div>
+      <span class="c-chip-yr">2026</span>
+    </div>
+    <h1 class="c-h1 rv d1">Lançamento<br><em>Myllon Sousa</em></h1>
+    <p class="c-h1b rv d2">CultivaPro</p>
+    <p class="c-desc rv d3">Tráfego frio, remarketing e trackeamento completo com foco em conversão via página de captura.</p>
+    <div class="c-stats rv d4">
+      <div class="c-stat">
+        <div class="c-stat-l">Preparada para</div>
+        <div class="c-stat-v">Myllon Sousa</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-l">Data</div>
+        <div class="c-stat-v">Abril, 2026</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-l">Investimento pontual</div>
+        <div class="c-stat-v">R$ 1.500,00</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-l">Duração do lançamento</div>
+        <div class="c-stat-v">25 dias</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ════════ DIAGNÓSTICO ════════ -->
+<section id="diag" class="sec">
+  <div class="sec-hd">
+    <div class="ltag rv">01 · Diagnóstico</div>
+    <h2 class="rv d1">Você já tem o<br>maior ativo: <em>audiência.</em></h2>
+  </div>
+  <p class="d-body rv d2">Com 42,6 mil seguidores altamente segmentados no agro e hidroponia, o @myllonsousa possui algo raro: autoridade orgânica construída com conteúdo técnico de valor. A estratégia é clara — usar esse ativo para aquecer públicos frios e converter toda a jornada via página de captura, com trackeamento preciso do início ao fim.</p>
+  <div class="d-grid">
+    <div class="d-card rv d1">
+      <div class="d-num"><span class="ctr" data-t="42.6" data-s="k">0</span></div>
+      <div class="d-lbl">Seguidores qualificados</div>
+      <div class="d-desc">Agricultores, produtores hidropônicos e entusiastas do agro — público comprador direto.</div>
+    </div>
+    <div class="d-card rv d2">
+      <div class="d-num"><span class="ctr" data-t="1543" data-s="">0</span></div>
+      <div class="d-lbl">Posts de conteúdo técnico</div>
+      <div class="d-desc">Repositório que posiciona Myllon como referência, facilitando a conversão via tráfego pago.</div>
+    </div>
+    <div class="d-card rv d3">
+      <div class="d-num">180<span class="d-unit">d</span></div>
+      <div class="d-lbl">Janela de remarketing</div>
+      <div class="d-desc">Público de engajamento no Instagram disponível para retargeting de alta conversão.</div>
+    </div>
+  </div>
+  <div class="d-op rv d2">
+    <div class="d-op-icon">🎯</div>
+    <div>
+      <h3>Oportunidade de lançamento</h3>
+      <p>A CultivaPro já tem credibilidade de marca (@lojacultivapro), presença física e portfólio de produtos. Falta escalar via tráfego pago para capturar demanda reprimida e lançar para novos públicos fora da audiência orgânica atual.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ════════ ESTRATÉGIA ════════ -->
+<section id="est" class="sec-wide" style="background:var(--warm)">
+  <div class="sec-in">
+    <div class="sec-hd">
+      <div class="ltag rv">02 · Estratégia de Lançamento</div>
+      <h2 class="rv d1">Três fases para<br>um lançamento <em>sólido.</em></h2>
+      <p class="sec-p rv d2">Estrutura progressiva — construímos audiência quente antes de acionar as campanhas de conversão.</p>
+    </div>
+    <div class="tl">
+      <div class="fase rv">
+        <div class="fase-n"><div class="fase-num">01</div></div>
+        <div class="fase-card">
+          <div class="f-period">Dias 1–5 · Pré-lançamento</div>
+          <h3>Setup & Trackeamento Completo</h3>
+          <p>Antes de qualquer anúncio no ar, configuramos toda a infraestrutura: Pixel Meta instalado e validado, eventos mapeados na página de captura (PageView, Lead, Purchase), API de Conversões ativada para contornar bloqueadores e GTM como camada de controle central.</p>
+          <div class="tags">
+            <span class="tag">Meta Pixel + API de Conversões</span>
+            <span class="tag">Eventos na página de captura</span>
+            <span class="tag">Google Tag Manager</span>
+            <span class="tag">Teste via Meta Events Manager</span>
+          </div>
+        </div>
+      </div>
+      <div class="fase rv d1">
+        <div class="fase-n"><div class="fase-num">02</div></div>
+        <div class="fase-card">
+          <div class="f-period">Dias 5–15 · Topo de funil</div>
+          <h3>Tráfego Frio — Público Novo</h3>
+          <p>Campanhas para públicos sem contato com o Myllon ou a CultivaPro. Segmentação por interesse (agro, hidroponia, horticultura), geolocalização estratégica e Lookalike construído a partir dos seguidores mais engajados. Objetivo: maior volume de pessoas qualificadas à página de captura com menor CPL.</p>
+          <div class="tags">
+            <span class="tag">Lookalike 1–3% seguidores</span>
+            <span class="tag">Interesse: agro, hidroponia</span>
+            <span class="tag">Geolocalização Manaus + AM</span>
+            <span class="tag">Objetivo Leads/Conversões</span>
+            <span class="tag">Testes A/B de criativos</span>
+          </div>
+        </div>
+      </div>
+      <div class="fase rv d2">
+        <div class="fase-n"><div class="fase-num">03</div></div>
+        <div class="fase-card">
+          <div class="f-period">Dias 5–25 · Meio e fundo de funil</div>
+          <h3>Remarketing — Quem Visitou Mas Não Converteu</h3>
+          <p>Campanhas impactando quem visitou a página de captura mas não preencheu o formulário, quem interagiu com o perfil nos últimos 180 dias e quem assistiu 50%+ dos Reels. Sequência de anúncios com urgência progressiva conforme o lead se aproxima do dia 25.</p>
+          <div class="tags">
+            <span class="tag">Visitantes sem conversão</span>
+            <span class="tag">Engajamento Instagram 180d</span>
+            <span class="tag">Visualizadores de vídeo 50%+</span>
+            <span class="tag">Urgência progressiva</span>
+            <span class="tag">Frequência 3–5x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ════════ ENTREGÁVEIS ════════ -->
+<section id="ent" class="sec">
+  <div class="sec-hd">
+    <div class="ltag rv">03 · O que está incluído</div>
+    <h2 class="rv d1">Tudo que você recebe<br>no <em>investimento.</em></h2>
+  </div>
+  <div class="ent-grid">
+    <div class="ent rv d1">
+      <div class="ent-n">01</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">⚙️</span>
+      <h4>Setup de Trackeamento</h4>
+      <p>Pixel, API de Conversões, GTM e todos os eventos mapeados na página de captura antes do lançamento.</p>
+    </div>
+    <div class="ent rv d2">
+      <div class="ent-n">02</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">🎯</span>
+      <h4>Campanhas de Público Frio</h4>
+      <p>Segmentação por interesse, Lookalike e geolocalização para atingir novos produtores fora da audiência atual.</p>
+    </div>
+    <div class="ent rv d3">
+      <div class="ent-n">03</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">🔁</span>
+      <h4>Remarketing Completo</h4>
+      <p>Sequência de anúncios para visitantes, engajamento do Instagram e visualizadores de vídeo.</p>
+    </div>
+    <div class="ent rv d1">
+      <div class="ent-n">04</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">📄</span>
+      <h4>Estratégia para Página de Captura</h4>
+      <p>Orientação de copy, CTA e estrutura da landing page para maximizar a taxa de conversão.</p>
+    </div>
+    <div class="ent rv d2">
+      <div class="ent-n">05</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">🎨</span>
+      <h4>Criação de Criativos</h4>
+      <p>Peças para anúncios com reaproveitamento dos vídeos do perfil, testados em múltiplos formatos.</p>
+    </div>
+    <div class="ent rv d3">
+      <div class="ent-n">06</div>
+      <div class="ent-bar"></div>
+      <span class="ent-ico">📋</span>
+      <h4>Relatório Final</h4>
+      <p>Relatório completo ao final dos 25 dias com CPL, taxa de conversão, públicos vencedores e aprendizados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ INVESTIMENTO ════════ -->
+<div id="inv" class="sec-wide">
+  <div class="sec-in">
+    <div class="ltag lt rv">04 · Investimento</div>
+    <h2 class="rv d1" style="color:white">Estrutura do<br><em style="color:var(--sage)">investimento.</em></h2>
+    <div class="inv-layout">
+      <div>
+        <div class="inv-items rv d2">
+          <div class="inv-row"><span class="inv-l">Gestão de tráfego (Meta + Google)</span><span class="inv-v">Incluso</span></div>
+          <div class="inv-row"><span class="inv-l">Planejamento estratégico de campanha</span><span class="inv-v">Incluso</span></div>
+          <div class="inv-row"><span class="inv-l">Criação de criativos para anúncios</span><span class="inv-v">Incluso</span></div>
+          <div class="inv-row"><span class="inv-l">Setup completo (Pixel, públicos, eventos)</span><span class="inv-v">Incluso</span></div>
+          <div class="inv-row"><span class="inv-l">Relatórios e reuniões mensais</span><span class="inv-v">Incluso</span></div>
+          <div class="inv-row"><span class="inv-l">Verba de tráfego pago (plataformas)</span><span class="inv-v nota">Por conta do cliente</span></div>
+        </div>
+        <div class="inv-notes rv d3">
+          <div class="inv-note"><div class="inv-dot"></div><span>Verba de mídia acima de R$ 5.000 nas plataformas, garantindo escala real durante os 25 dias de lançamento.</span></div>
+          <div class="inv-note"><div class="inv-dot"></div><span>Com essa verba, é possível operar campanhas simultâneas — aquecimento, captação e conversão — sem comprometer nenhuma fase.</span></div>
+          <div class="inv-note"><div class="inv-dot"></div><span>Material criativo existente (vídeos do perfil) será reaproveitado como criativos de anúncio, maximizando o retorno.</span></div>
+        </div>
+      </div>
+      <div class="inv-total rv d2">
+        <div class="inv-total-lbl">Fee Pontual</div>
+        <div class="inv-curr">R$</div>
+        <div class="inv-amt">1.500</div>
+        <div class="inv-per">pagamento único<br>25 dias de lançamento</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ RESULTADOS ════════ -->
+<section id="res" class="sec">
+  <div class="sec-hd">
+    <div class="ltag rv">05 · Resultados Esperados</div>
+    <h2 class="rv d1">O que esperar nos<br><em>25 dias de lançamento.</em></h2>
+    <p class="sec-p rv d2">Projeções baseadas em perfis similares no nicho agro com audiência orgânica estabelecida.</p>
+  </div>
+  <div class="res-grid">
+    <div class="res-card rv d1">
+      <div class="res-num">3×</div>
+      <div><h4>Alcance amplificado</h4><p>Triplicar o alcance para além dos 42k seguidores, atingindo novos produtores rurais e hidropônicos na região.</p></div>
+    </div>
+    <div class="res-card rv d2">
+      <div class="res-num">↓</div>
+      <div><h4>Custo por lead reduzido</h4><p>Aproveitando a autoridade orgânica já estabelecida, o CPL tende a ser mais baixo que a média do mercado.</p></div>
+    </div>
+    <div class="res-card rv d3">
+      <div class="res-num">📦</div>
+      <div><h4>Pedidos recorrentes na CultivaPro</h4><p>Funil estruturado levando o produtor do primeiro contato até a compra com retargeting sequenciado.</p></div>
+    </div>
+    <div class="res-card rv d4">
+      <div class="res-num">📲</div>
+      <div><h4>Base de contatos própria</h4><p>Lista de WhatsApp/e-mail qualificada construída no lançamento — ativo que pertence a você para sempre.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ RODAPÉ ════════ -->
+<footer id="rodape">
+  <div class="rod-in">
+    <div>
+      <div class="rod-logo">Folem<span>Mídia</span></div>
+      <div class="rod-tag">Gestão de Tráfego · Performance · Resultados</div>
+    </div>
+    <div class="rod-right">
+      <div class="rod-info">Fernando · Comercial<br>São Paulo · Abril 2026</div>
+      <a href="https://wa.me/5511999999999" class="rod-cta" target="_blank">Aceitar Proposta →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL PROGRESS ──
+const prog = document.getElementById('progress');
+const bt = document.getElementById('back-top');
+const dots = document.querySelectorAll('.dot');
+const secs = ['capa','diag','est','ent','inv','res'];
+
+function goTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}) }
+
+function onScroll(){
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (st/dh*100) + '%';
+  bt.classList.toggle('on', st > 400);
+
+  // active dot
+  const mid = st + window.innerHeight/2;
+  secs.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight){
+      dots.forEach(d=>d.classList.remove('on'));
+      dots[i]?.classList.add('on');
+    }
+  });
+}
+
+let tick = false;
+window.addEventListener('scroll',()=>{
+  if(!tick){ requestAnimationFrame(()=>{ onScroll(); tick=false; }); tick=true; }
+},{passive:true});
+onScroll();
+
+// ── REVEAL ANIMATIONS ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// ── ANIMATED COUNTERS ──
+function runCounter(el){
+  const t = parseFloat(el.dataset.t);
+  const s = el.dataset.s||'';
+  const dec = String(t).includes('.');
+  const steps = 120;
+  let n = 0;
+  const id = setInterval(()=>{
+    n++;
+    const p = 1-Math.pow(1-n/steps,3);
+    el.textContent = (dec?(t*p).toFixed(1):Math.round(t*p)) + s;
+    if(n>=steps){ el.textContent=(dec?t.toFixed(1):t)+s; clearInterval(id); }
+  },16);
+}
+const cobs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ runCounter(e.target); cobs.unobserve(e.target); } });
+},{threshold:0.5});
+document.querySelectorAll('.ctr').forEach(el=>cobs.observe(el));
+</script>
+</body>
+</html>
